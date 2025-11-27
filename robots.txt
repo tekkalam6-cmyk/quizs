@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Disallow admin and config areas
+Disallow: /config/
+Disallow: /includes/
+Disallow: /install.php
+
+# Sitemap
+Sitemap: https://yoursite.com/sitemap.xml

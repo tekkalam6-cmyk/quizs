@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizVibe - Preview</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Color Variables */
+        :root {
+            --gradient-purple: #8B5CF6;
+            --gradient-pink: #EC4899;
+            --gradient-orange: #F97316;
+            --bg-pink: #FDF2F8;
+            --bg-lavender: #F3E8FF;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--bg-pink) 0%, var(--bg-lavender) 100%);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-purple) 0%, var(--gradient-pink) 50%, var(--gradient-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gradient-purple);
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gradient-purple);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-tagline {
+            color: var(--gradient-purple);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--gradient-purple) 0%, var(--gradient-pink) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--gradient-purple);
+            border: 2px solid var(--gradient-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--gradient-purple);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .categories-section,
+        .trending-section,
+        .share-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Category Cards */
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Quiz Cards */
+        .quiz-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quiz-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-top: 60%;
+            overflow: hidden;
+        }
+
+        .quiz-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .trending-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--gradient-orange) 0%, var(--gradient-pink) 100%);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quiz-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .quiz-description {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .quiz-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .btn-primary {
+            background: var(--gradient-purple);
+            color: var(--white);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-pink);
+            color: var(--white);
+        }
+
+        /* Share Section */
+        .share-section {
+            background: var(--white);
+            padding: 60px 0;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-social {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--white);
+            border: none;
+            min-height: 44px;
+        }
+
+        .btn-whatsapp { background: #25D366; }
+        .btn-whatsapp:hover { background: #1da851; color: var(--white); }
+        .btn-facebook { background: #1877F2; }
+        .btn-facebook:hover { background: #0d65d9; color: var(--white); }
+        .btn-twitter { background: #1DA1F2; }
+        .btn-twitter:hover { background: #0c8bd9; color: var(--white); }
+        .btn-copy { background: var(--text-gray); }
+        .btn-copy:hover { background: var(--text-dark); color: var(--white); }
+
+        /* Footer */
+        .footer {
+            background: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-link:hover {
+            color: var(--gradient-purple);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0 40px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .category-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text" href="#">
+                <i class="fas fa-sparkles"></i> QuizVibe
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">All Quizzes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <p class="hero-tagline">
+                        <i class="fas fa-sparkles"></i> Discover yourself through fun quizzes
+                    </p>
+                    <h1 class="hero-title">
+                        Take a Quiz, <span class="gradient-text">Share Your Vibe</span>
+                    </h1>
+                    <p class="hero-description">
+                        Fun personality quizzes, aesthetic finders, and more. Discover who you are and share with friends!
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-gradient btn-lg">
+                            <i class="fas fa-play"></i> Start a Quiz
+                        </a>
+                        <a href="#" class="btn btn-outline btn-lg">
+                            <i class="fas fa-shuffle"></i> Random Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Browse by Category</h2>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #F3E8FF; color: #8B5CF6;">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="category-name">Aesthetic</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #FFF7ED; color: #F97316;">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3 class="category-name">Personality</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #ECFEFF; color: #06B6D4;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="category-name">School & Study</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #ECFDF5; color: #10B981;">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="category-name">Gaming</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #FDF2F8; color: #EC4899;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="category-name">Friendship</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #F3E8FF; color: #8B5CF6;">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <h3 class="category-name">Lifestyle</h3>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="#" class="category-card">
+                        <div class="category-icon" style="background: #FFF7ED; color: #F97316;">
+                            <i class="fas fa-dice"></i>
+                        </div>
+                        <h3 class="category-name">Fun & Random</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Quizzes Section -->
+    <section class="trending-section">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">Trending Quizzes</h2>
+                <a href="#" class="btn btn-sm btn-outline">View All</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="quiz-card fade-in">
+                        <div class="quiz-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800" alt="Aesthetic Quiz">
+                            <span class="trending-badge">
+                                <i class="fas fa-fire"></i> Trending
+                            </span>
+                        </div>
+                        <div class="quiz-content">
+                            <h3 class="quiz-title">Which Aesthetic Are You? (2025 Quiz)</h3>
+                            <p class="quiz-description">Discover your unique aesthetic vibe! Are you soft academia, dark academia, cottagecore, or something else?</p>
+                            <div class="quiz-meta">
+                                <span class="quiz-plays">
+                                    <i class="fas fa-play-circle"></i> 1.2K plays
+                                </span>
+                            </div>
+                            <a href="#" class="btn btn-primary">
+                                Take Quiz <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="quiz-card fade-in" style="animation-delay: 0.1s;">
+                        <div class="quiz-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800" alt="Friendship Quiz">
+                        </div>
+                        <div class="quiz-content">
+                            <h3 class="quiz-title">What Type of Friend Are You? (2025)</h3>
+                            <p class="quiz-description">Discover your friendship style! Are you the loyal supporter, the fun adventurer, or the wise advisor?</p>
+                            <div class="quiz-meta">
+                                <span class="quiz-plays">
+                                    <i class="fas fa-play-circle"></i> 980 plays
+                                </span>
+                            </div>
+                            <a href="#" class="btn btn-primary">
+                                Take Quiz <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="quiz-card fade-in" style="animation-delay: 0.2s;">
+                        <div class="quiz-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800" alt="Study Quiz">
+                        </div>
+                        <div class="quiz-content">
+                            <h3 class="quiz-title">Which Study Style Matches Your Brain? (2025)</h3>
+                            <p class="quiz-description">Find out the best way for you to learn and study! Visual, auditory, kinesthetic, or reading/writing?</p>
+                            <div class="quiz-meta">
+                                <span class="quiz-plays">
+                                    <i class="fas fa-play-circle"></i> 1.4K plays
+                                </span>
+                            </div>
+                            <a href="#" class="btn btn-primary">
+                                Take Quiz <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Section -->
+    <section class="share-section">
+        <div class="container text-center">
+            <h2 class="section-title">Share the Fun!</h2>
+            <p class="mb-4">Tell your friends about our quizzes</p>
+            <div class="share-buttons">
+                <a href="#" class="btn btn-social btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="#" class="btn btn-social btn-facebook">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="#" class="btn btn-social btn-twitter">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                <button class="btn btn-social btn-copy">
+                    <i class="fas fa-link"></i> Copy Link
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" class="footer-link">About</a>
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Contact</a>
+                <a href="#" class="footer-link">Create Quiz</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 QuizVibe. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--gradient-pink);"></i> for fun!</p>
+                <p class="mt-2" style="font-size: 12px;">All quizzes are for entertainment purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Simple copy link demo
+        document.querySelector('.btn-copy').addEventListener('click', function() {
+            alert('Link copied to clipboard! (This is a preview demo)');
+        });
+    </script>
+</body>
+</html>
